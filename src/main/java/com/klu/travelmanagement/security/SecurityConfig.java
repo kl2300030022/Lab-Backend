@@ -25,7 +25,7 @@ public class SecurityConfig {
         http
             .csrf().disable()  // 🔹 Disable CSRF for API requests
             .authorizeHttpRequests()
-            .antMatchers("/auth/**", "/api/products/**", "/api/payments/**").permitAll()
+            .antMatchers("/auth/**", "/api/products/**", "/api/payments/**","/").permitAll()
             .anyRequest().authenticated()
             .and()
             .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
